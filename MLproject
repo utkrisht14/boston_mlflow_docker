@@ -1,0 +1,13 @@
+name: boston_housing_project
+
+docker_env:
+    image: boston_housing_image:latest
+
+entrypoints:
+    main:
+        parameters:
+            lr: {type: float, default: 0.001}
+            epochs: {type: int, default: 50}
+        command: >
+            python train.py --lr {lr} --epochs {epochs}
+
